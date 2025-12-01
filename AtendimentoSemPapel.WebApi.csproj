@@ -1,0 +1,434 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>AtendimentoSemPapel.WebApi</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>16c5c948-470f-459c-8cdc-2fd71e60e7bc</UserSecretsId>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    <DockerfileContext>.</DockerfileContext>
+
+    <!-- Assembly info centralizado aqui -->
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AssemblyCompany>Omint</AssemblyCompany>
+    <AssemblyProduct>AtendimentoSemPapel.WebApi</AssemblyProduct>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+    <Version>1.0.0</Version>
+    <PackageType>Template</PackageType>
+    <DisableStaticWebAssets>true</DisableStaticWebAssets>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <NoWarn>1701;1702;CS1591;CS8618;CA1707;IDE1006</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <NoWarn>1701;1702;CS1591;CS8618;CA1707;IDE1006</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="15.0.1" />
+    <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
+    <PackageReference Include="Dapper" Version="2.1.66" />
+    <PackageReference Include="Microsoft.Data.sqlclient" Version="5.2.0" />
+    <PackageReference Include="Azure.Extensions.AspNetCore.Configuration.Secrets" Version="1.3.1" />
+    <PackageReference Include="Azure.Identity" Version="1.12.0" />
+    <PackageReference Include="Microsoft.ApplicationInsights.AspNetCore" Version="2.22.0" />
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Identity.Web" Version="2.19.1" />
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.20.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="ReportViewerCore.NETCore" Version="15.1.26" />
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.1" />
+    <PackageReference Include="Serilog.Enrichers.CorrelationId" Version="3.0.1" />
+    <PackageReference Include="Serilog.Enrichers.Environment" Version="2.3.0" />
+    <PackageReference Include="Serilog.Enrichers.Thread" Version="3.1.0" />
+    <PackageReference Include="Serilog.Exceptions" Version="8.4.0" />
+    <PackageReference Include="Serilog.Settings.Configuration" Version="8.0.0" />
+    <PackageReference Include="Serilog.Sinks.ApplicationInsights" Version="4.0.0" />
+    <PackageReference Include="Serilog.Sinks.Async" Version="1.5.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Negotiate" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="appsettings.Development.json">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include=".template.config\**\*">
+      <Pack>true</Pack>
+      <PackagePath>content</PackagePath>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="bin\Debug\net8.0\appsettings.json" />
+    <Content Include="bin\Debug\net8.0\appsettings.Release.json" />
+    <Content Include="bin\Debug\net8.0\AtendimentoSemPapel.WebApi.deps.json" />
+    <Content Include="bin\Debug\net8.0\AtendimentoSemPapel.WebApi.runtimeconfig.json" />
+    <Content Include="bin\Debug\net8.0\AtendimentoSemPapel.WebApi.xml" />
+    <Content Include="bin\Debug\net8.0\Dtos\Properties\launchSettings.json" />
+    <Content Include="bin\Debug\net8.0\global.json" />
+    <Content Include="bin\Debug\net8.0\Wall.e.Autorizacao.deps.json" />
+    <Content Include="bin\Debug\net8.0\Wall.e.Autorizacao.runtimeconfig.json" />
+    <Content Include="bin\Debug\net8.0\Wall.e.Autorizacao.xml" />
+    <Content Include="bin\Release\net8.0\appsettings.json" />
+    <Content Include="bin\Release\net8.0\appsettings.Release.json" />
+    <Content Include="bin\Release\net8.0\AtendimentoSemPapel.WebApi.deps.json" />
+    <Content Include="bin\Release\net8.0\AtendimentoSemPapel.WebApi.runtimeconfig.json" />
+    <Content Include="bin\Release\net8.0\AtendimentoSemPapel.WebApi.xml" />
+    <Content Include="bin\Release\net8.0\Dtos\Properties\launchSettings.json" />
+    <Content Include="bin\Release\net8.0\global.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="bin\Debug\net8.0\AtendimentoSemPapel.WebApi.dll" />
+    <None Include="bin\Debug\net8.0\AtendimentoSemPapel.WebApi.exe" />
+    <None Include="bin\Debug\net8.0\AtendimentoSemPapel.WebApi.pdb" />
+    <None Include="bin\Debug\net8.0\Azure.Core.dll" />
+    <None Include="bin\Debug\net8.0\Azure.Extensions.AspNetCore.Configuration.Secrets.dll" />
+    <None Include="bin\Debug\net8.0\Azure.Identity.dll" />
+    <None Include="bin\Debug\net8.0\Azure.Security.KeyVault.Certificates.dll" />
+    <None Include="bin\Debug\net8.0\Azure.Security.KeyVault.Secrets.dll" />
+    <None Include="bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Debug\net8.0\cs\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Debug\net8.0\cs\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Debug\net8.0\Dapper.dll" />
+    <None Include="bin\Debug\net8.0\de\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net8.0\de\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Debug\net8.0\de\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net8.0\de\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Debug\net8.0\de\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Debug\net8.0\es\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net8.0\es\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Debug\net8.0\es\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net8.0\es\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Debug\net8.0\es\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Debug\net8.0\fr\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net8.0\fr\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Debug\net8.0\fr\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Debug\net8.0\it\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net8.0\it\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Debug\net8.0\it\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net8.0\it\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Debug\net8.0\it\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Debug\net8.0\ja\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net8.0\ja\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Debug\net8.0\ja\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Debug\net8.0\ko\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net8.0\ko\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Debug\net8.0\ko\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.AI.DependencyCollector.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.AI.EventCounterCollector.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.AI.PerfCounterCollector.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.AI.ServerTelemetryChannel.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.AI.WindowsServer.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.ApplicationInsights.AspNetCore.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.ApplicationInsights.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.Negotiate.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.OpenIdConnect.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.CodeAnalysis.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.CodeAnalysis.VisualBasic.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Data.SqlClient.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Extensions.DependencyModel.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Extensions.Logging.ApplicationInsights.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Extensions.ObjectPool.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Identity.Abstractions.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Identity.Client.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Identity.Web.Certificate.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Identity.Web.Certificateless.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Identity.Web.Diagnostics.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Identity.Web.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Identity.Web.TokenAcquisition.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Identity.Web.TokenCache.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.IdentityModel.LoggingExtensions.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.IdentityModel.Validators.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.OpenApi.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.ReportViewer.Common.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.ReportViewer.DataVisualization.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.ReportViewer.NETCore.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.ReportViewer.ProcessingObjectModel.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.SqlServer.Server.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Win32.SystemEvents.dll" />
+    <None Include="bin\Debug\net8.0\Newtonsoft.Json.dll" />
+    <None Include="bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Debug\net8.0\pl\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Debug\net8.0\pl\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Debug\net8.0\pt-BR\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net8.0\pt-BR\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Debug\net8.0\pt-BR\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\linux\lib\net8.0\System.DirectoryServices.Protocols.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\osx\lib\net8.0\System.DirectoryServices.Protocols.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\unix\lib\net8.0\Microsoft.Data.SqlClient.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Diagnostics.PerformanceCounter.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win\lib\net8.0\Microsoft.Win32.SystemEvents.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win\lib\net8.0\System.DirectoryServices.Protocols.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Runtime.Caching.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll" />
+    <None Include="bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Debug\net8.0\ru\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net8.0\ru\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Debug\net8.0\ru\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Debug\net8.0\Serilog.AspNetCore.dll" />
+    <None Include="bin\Debug\net8.0\Serilog.dll" />
+    <None Include="bin\Debug\net8.0\Serilog.Enrichers.CorrelationId.dll" />
+    <None Include="bin\Debug\net8.0\Serilog.Enrichers.Environment.dll" />
+    <None Include="bin\Debug\net8.0\Serilog.Enrichers.Thread.dll" />
+    <None Include="bin\Debug\net8.0\Serilog.Exceptions.dll" />
+    <None Include="bin\Debug\net8.0\Serilog.Extensions.Hosting.dll" />
+    <None Include="bin\Debug\net8.0\Serilog.Extensions.Logging.dll" />
+    <None Include="bin\Debug\net8.0\Serilog.Formatting.Compact.dll" />
+    <None Include="bin\Debug\net8.0\Serilog.Settings.Configuration.dll" />
+    <None Include="bin\Debug\net8.0\Serilog.Sinks.ApplicationInsights.dll" />
+    <None Include="bin\Debug\net8.0\Serilog.Sinks.Async.dll" />
+    <None Include="bin\Debug\net8.0\Serilog.Sinks.Console.dll" />
+    <None Include="bin\Debug\net8.0\Serilog.Sinks.Debug.dll" />
+    <None Include="bin\Debug\net8.0\Serilog.Sinks.File.dll" />
+    <None Include="bin\Debug\net8.0\Swashbuckle.AspNetCore.Swagger.dll" />
+    <None Include="bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll" />
+    <None Include="bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll" />
+    <None Include="bin\Debug\net8.0\System.ClientModel.dll" />
+    <None Include="bin\Debug\net8.0\System.CodeDom.dll" />
+    <None Include="bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll" />
+    <None Include="bin\Debug\net8.0\System.Diagnostics.PerformanceCounter.dll" />
+    <None Include="bin\Debug\net8.0\System.DirectoryServices.Protocols.dll" />
+    <None Include="bin\Debug\net8.0\System.Drawing.Common.dll" />
+    <None Include="bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll" />
+    <None Include="bin\Debug\net8.0\System.IO.Packaging.dll" />
+    <None Include="bin\Debug\net8.0\System.Memory.Data.dll" />
+    <None Include="bin\Debug\net8.0\System.Resources.Extensions.dll" />
+    <None Include="bin\Debug\net8.0\System.Runtime.Caching.dll" />
+    <None Include="bin\Debug\net8.0\System.Security.Cryptography.Pkcs.dll" />
+    <None Include="bin\Debug\net8.0\System.Security.Cryptography.ProtectedData.dll" />
+    <None Include="bin\Debug\net8.0\System.Security.Cryptography.Xml.dll" />
+    <None Include="bin\Debug\net8.0\System.ServiceModel.dll" />
+    <None Include="bin\Debug\net8.0\System.ServiceModel.Duplex.dll" />
+    <None Include="bin\Debug\net8.0\System.ServiceModel.Http.dll" />
+    <None Include="bin\Debug\net8.0\System.ServiceModel.Primitives.dll" />
+    <None Include="bin\Debug\net8.0\System.ServiceModel.Security.dll" />
+    <None Include="bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Debug\net8.0\tr\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Debug\net8.0\tr\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Debug\net8.0\Wall.e.Autorizacao.dll" />
+    <None Include="bin\Debug\net8.0\Wall.e.Autorizacao.exe" />
+    <None Include="bin\Debug\net8.0\Wall.e.Autorizacao.pdb" />
+    <None Include="bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Debug\net8.0\zh-Hans\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net8.0\zh-Hans\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Debug\net8.0\zh-Hans\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Debug\net8.0\zh-Hant\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net8.0\zh-Hant\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Debug\net8.0\zh-Hant\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Release\net8.0\AtendimentoSemPapel.WebApi.dll" />
+    <None Include="bin\Release\net8.0\AtendimentoSemPapel.WebApi.exe" />
+    <None Include="bin\Release\net8.0\AtendimentoSemPapel.WebApi.pdb" />
+    <None Include="bin\Release\net8.0\Azure.Core.dll" />
+    <None Include="bin\Release\net8.0\Azure.Extensions.AspNetCore.Configuration.Secrets.dll" />
+    <None Include="bin\Release\net8.0\Azure.Identity.dll" />
+    <None Include="bin\Release\net8.0\Azure.Security.KeyVault.Certificates.dll" />
+    <None Include="bin\Release\net8.0\Azure.Security.KeyVault.Secrets.dll" />
+    <None Include="bin\Release\net8.0\cs\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Release\net8.0\cs\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Release\net8.0\cs\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Release\net8.0\cs\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Release\net8.0\Dapper.dll" />
+    <None Include="bin\Release\net8.0\de\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Release\net8.0\de\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Release\net8.0\de\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Release\net8.0\de\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Release\net8.0\de\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Release\net8.0\es\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Release\net8.0\es\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Release\net8.0\es\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Release\net8.0\es\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Release\net8.0\es\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Release\net8.0\fr\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Release\net8.0\fr\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Release\net8.0\fr\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Release\net8.0\fr\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Release\net8.0\fr\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Release\net8.0\it\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Release\net8.0\it\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Release\net8.0\it\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Release\net8.0\it\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Release\net8.0\it\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Release\net8.0\ja\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Release\net8.0\ja\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Release\net8.0\ja\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Release\net8.0\ja\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Release\net8.0\ja\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Release\net8.0\ko\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Release\net8.0\ko\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Release\net8.0\ko\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Release\net8.0\ko\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Release\net8.0\ko\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.AI.DependencyCollector.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.AI.EventCounterCollector.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.AI.PerfCounterCollector.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.AI.ServerTelemetryChannel.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.AI.WindowsServer.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.ApplicationInsights.AspNetCore.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.ApplicationInsights.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.AspNetCore.Authentication.Negotiate.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.AspNetCore.Authentication.OpenIdConnect.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.Bcl.AsyncInterfaces.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.CodeAnalysis.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.CodeAnalysis.VisualBasic.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.Data.SqlClient.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.Extensions.DependencyModel.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.Extensions.Logging.ApplicationInsights.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.Extensions.ObjectPool.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.Identity.Abstractions.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.Identity.Client.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.Identity.Web.Certificate.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.Identity.Web.Certificateless.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.Identity.Web.Diagnostics.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.Identity.Web.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.Identity.Web.TokenAcquisition.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.Identity.Web.TokenCache.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.IdentityModel.Abstractions.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.IdentityModel.Logging.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.IdentityModel.LoggingExtensions.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.IdentityModel.Protocols.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.IdentityModel.Tokens.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.IdentityModel.Validators.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.OpenApi.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.ReportViewer.Common.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.ReportViewer.DataVisualization.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.ReportViewer.NETCore.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.ReportViewer.ProcessingObjectModel.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.SqlServer.Server.dll" />
+    <None Include="bin\Release\net8.0\Microsoft.Win32.SystemEvents.dll" />
+    <None Include="bin\Release\net8.0\Newtonsoft.Json.dll" />
+    <None Include="bin\Release\net8.0\pl\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Release\net8.0\pl\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Release\net8.0\pl\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Release\net8.0\pl\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Release\net8.0\pt-BR\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Release\net8.0\pt-BR\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Release\net8.0\pt-BR\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Release\net8.0\pt-BR\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Release\net8.0\pt-BR\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Release\net8.0\runtimes\linux\lib\net8.0\System.DirectoryServices.Protocols.dll" />
+    <None Include="bin\Release\net8.0\runtimes\osx\lib\net8.0\System.DirectoryServices.Protocols.dll" />
+    <None Include="bin\Release\net8.0\runtimes\unix\lib\net8.0\Microsoft.Data.SqlClient.dll" />
+    <None Include="bin\Release\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll" />
+    <None Include="bin\Release\net8.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll" />
+    <None Include="bin\Release\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll" />
+    <None Include="bin\Release\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll" />
+    <None Include="bin\Release\net8.0\runtimes\win\lib\net6.0\System.Diagnostics.PerformanceCounter.dll" />
+    <None Include="bin\Release\net8.0\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll" />
+    <None Include="bin\Release\net8.0\runtimes\win\lib\net8.0\Microsoft.Win32.SystemEvents.dll" />
+    <None Include="bin\Release\net8.0\runtimes\win\lib\net8.0\System.DirectoryServices.Protocols.dll" />
+    <None Include="bin\Release\net8.0\runtimes\win\lib\net8.0\System.Runtime.Caching.dll" />
+    <None Include="bin\Release\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll" />
+    <None Include="bin\Release\net8.0\ru\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Release\net8.0\ru\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Release\net8.0\ru\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Release\net8.0\ru\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Release\net8.0\ru\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Release\net8.0\Serilog.AspNetCore.dll" />
+    <None Include="bin\Release\net8.0\Serilog.dll" />
+    <None Include="bin\Release\net8.0\Serilog.Enrichers.CorrelationId.dll" />
+    <None Include="bin\Release\net8.0\Serilog.Enrichers.Environment.dll" />
+    <None Include="bin\Release\net8.0\Serilog.Enrichers.Thread.dll" />
+    <None Include="bin\Release\net8.0\Serilog.Exceptions.dll" />
+    <None Include="bin\Release\net8.0\Serilog.Extensions.Hosting.dll" />
+    <None Include="bin\Release\net8.0\Serilog.Extensions.Logging.dll" />
+    <None Include="bin\Release\net8.0\Serilog.Formatting.Compact.dll" />
+    <None Include="bin\Release\net8.0\Serilog.Settings.Configuration.dll" />
+    <None Include="bin\Release\net8.0\Serilog.Sinks.ApplicationInsights.dll" />
+    <None Include="bin\Release\net8.0\Serilog.Sinks.Async.dll" />
+    <None Include="bin\Release\net8.0\Serilog.Sinks.Console.dll" />
+    <None Include="bin\Release\net8.0\Serilog.Sinks.Debug.dll" />
+    <None Include="bin\Release\net8.0\Serilog.Sinks.File.dll" />
+    <None Include="bin\Release\net8.0\Swashbuckle.AspNetCore.Swagger.dll" />
+    <None Include="bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll" />
+    <None Include="bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll" />
+    <None Include="bin\Release\net8.0\System.ClientModel.dll" />
+    <None Include="bin\Release\net8.0\System.CodeDom.dll" />
+    <None Include="bin\Release\net8.0\System.Configuration.ConfigurationManager.dll" />
+    <None Include="bin\Release\net8.0\System.Diagnostics.PerformanceCounter.dll" />
+    <None Include="bin\Release\net8.0\System.DirectoryServices.Protocols.dll" />
+    <None Include="bin\Release\net8.0\System.Drawing.Common.dll" />
+    <None Include="bin\Release\net8.0\System.IdentityModel.Tokens.Jwt.dll" />
+    <None Include="bin\Release\net8.0\System.IO.Packaging.dll" />
+    <None Include="bin\Release\net8.0\System.Memory.Data.dll" />
+    <None Include="bin\Release\net8.0\System.Resources.Extensions.dll" />
+    <None Include="bin\Release\net8.0\System.Runtime.Caching.dll" />
+    <None Include="bin\Release\net8.0\System.Security.Cryptography.Pkcs.dll" />
+    <None Include="bin\Release\net8.0\System.Security.Cryptography.ProtectedData.dll" />
+    <None Include="bin\Release\net8.0\System.Security.Cryptography.Xml.dll" />
+    <None Include="bin\Release\net8.0\System.ServiceModel.dll" />
+    <None Include="bin\Release\net8.0\System.ServiceModel.Duplex.dll" />
+    <None Include="bin\Release\net8.0\System.ServiceModel.Http.dll" />
+    <None Include="bin\Release\net8.0\System.ServiceModel.Primitives.dll" />
+    <None Include="bin\Release\net8.0\System.ServiceModel.Security.dll" />
+    <None Include="bin\Release\net8.0\tr\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Release\net8.0\tr\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Release\net8.0\tr\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Release\net8.0\tr\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Release\net8.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Release\net8.0\zh-Hans\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Release\net8.0\zh-Hans\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Release\net8.0\zh-Hans\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Release\net8.0\zh-Hans\System.ServiceModel.Primitives.resources.dll" />
+    <None Include="bin\Release\net8.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Release\net8.0\zh-Hant\Microsoft.CodeAnalysis.VisualBasic.resources.dll" />
+    <None Include="bin\Release\net8.0\zh-Hant\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Release\net8.0\zh-Hant\System.ServiceModel.Http.resources.dll" />
+    <None Include="bin\Release\net8.0\zh-Hant\System.ServiceModel.Primitives.resources.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="bin\Debug\net8.0\runtimes\linux-arm64\native\" />
+    <Folder Include="bin\Debug\net8.0\runtimes\linux-arm\native\" />
+    <Folder Include="bin\Debug\net8.0\runtimes\linux-musl-x64\native\" />
+    <Folder Include="bin\Debug\net8.0\runtimes\linux-x64\native\" />
+    <Folder Include="bin\Debug\net8.0\runtimes\osx\native\" />
+    <Folder Include="Dtos\Requests\Guia\" />
+  </ItemGroup>
+
+</Project>
